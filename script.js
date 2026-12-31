@@ -31,9 +31,7 @@
   const backButtons = document.querySelectorAll("[data-back-to]");
 
   const fireworksBtn = document.getElementById("fireworks-btn");
-  const previewBtn = document.getElementById("preview-btn");
 
-  let isPreviewCelebration = false;
   let isEnvelopeUnlocked = false;
   let currentView = "closed";
   let lockFeedbackTimer = null;
@@ -116,7 +114,7 @@
     }).format(now);
 
     const diffMs = target2027.getTime() - now.getTime();
-    const isNewYearReached = diffMs <= 0 || isPreviewCelebration;
+    const isNewYearReached = diffMs <= 0;
     isEnvelopeUnlocked = isNewYearReached;
 
     openEnvelopeBtn.classList.toggle("is-locked", !isEnvelopeUnlocked);
@@ -136,9 +134,7 @@
       lockFeedback.classList.add("hidden");
       tapPrompt.textContent = "Tap to open! ✨";
       mainHeading.textContent = "happy new year 2027, Nawa!";
-      mainSub.textContent = isPreviewCelebration
-        ? "Pratinjau perayaan 2027 aktif — ketuk amplop untuk membuka bunga & suratmu!"
-        : "Tahun 2027 telah tiba! Ketuk amplop untuk membuka bunga & suratmu.";
+      mainSub.textContent = "Tahun 2027 telah tiba! Ketuk amplop untuk membuka bunga & suratmu.";
 
       if (!hasCelebrated) {
         hasCelebrated = true;
@@ -485,12 +481,6 @@
 
   fireworksBtn.addEventListener("click", () => {
     launchBurstCluster(4, true, true);
-  });
-
-  previewBtn.addEventListener("click", () => {
-    isPreviewCelebration = !isPreviewCelebration;
-    previewBtn.textContent = isPreviewCelebration ? "⏳ Kembali ke Countdown" : "🎆 Pratinjau 2027";
-    updateCountdown();
   });
 
   document.addEventListener("click", (event) => {
