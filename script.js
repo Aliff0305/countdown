@@ -6,13 +6,26 @@
   const minutesEl = document.getElementById("minutes");
   const secondsEl = document.getElementById("seconds");
 
-  const countdownSection = document.getElementById("countdown-section");
-  const celebrationBanner = document.getElementById("celebration-banner");
-  const mainTitle = document.getElementById("main-title");
-  const mainSubtitle = document.getElementById("main-subtitle");
+  const countdownGrid = document.getElementById("countdown-grid");
+  const celebrationStrip = document.getElementById("celebration-strip");
+  const mainHeading = document.getElementById("main-heading");
+  const mainSub = document.getElementById("main-sub");
 
   const timezoneDisplay = document.getElementById("timezone-display");
   const localClock = document.getElementById("local-clock");
+
+  const views = {
+    closed: document.getElementById("view-closed"),
+    open: document.getElementById("view-open"),
+    flowers: document.getElementById("view-flowers"),
+    letter: document.getElementById("view-letter"),
+  };
+
+  const openEnvelopeBtn = document.getElementById("open-envelope-btn");
+  const closeEnvelopeBtn = document.getElementById("close-envelope-btn");
+  const pickFlowersBtn = document.getElementById("pick-flowers-btn");
+  const pickLetterBtn = document.getElementById("pick-letter-btn");
+  const backButtons = document.querySelectorAll("[data-back-to]");
 
   const fireworksBtn = document.getElementById("fireworks-btn");
   const previewBtn = document.getElementById("preview-btn");
@@ -20,6 +33,16 @@
   let isPreviewCelebration = false;
   let hasCelebrated = false;
   let lastSecondValue = null;
+
+  /**
+   * Mengganti tampilan aktif (amplop tertutup, amplop terbuka, bunga, atau surat).
+   */
+  function showView(viewKey) {
+    Object.entries(views).forEach(([key, section]) => {
+      section.classList.toggle("hidden", key !== viewKey);
+      section.classList.toggle("active", key === viewKey);
+    });
+  }
 
   /**
    * Format angka menjadi minimal 2 digit (mis. 05).
@@ -60,19 +83,16 @@
 
     const friendlyRegion = resolved.replace(/_/g, " ");
     if (shortZone && !shortZone.includes("GMT")) {
-      return `${friendlyRegion} (${shortZone} • ${utcOffset})`;
+      return `📍 ${friendlyRegion} (${shortZone} • ${utcOffset})`;
     }
-    return `${friendlyRegion} (${utcOffset})`;
+    return `📍 ${friendlyRegion} (${utcOffset})`;
   }
 
   /**
-   * Memperbarui tampilan waktu lokal perangkat dan countdown menuju 1 Jan 2027 00:00:00 waktu lokal.
+   * Memperbarui countdown menuju 1 Jan 2027 00:00:00 waktu lokal perangkat.
    */
   function updateCountdown() {
     const now = new Date();
-
-    // Target dihitung menggunakan waktu lokal perangkat,
-    // sehingga otomatis mengikuti lokasi/zona waktu perangkat saat ini.
     const target2027 = new Date(TARGET_YEAR, 0, 1, 0, 0, 0, 0);
 
     timezoneDisplay.textContent = getDeviceTimezoneInfo(now);
@@ -93,12 +113,12 @@
 
     if (isNewYearReached) {
       document.body.classList.add("celebrating");
-      countdownSection.classList.add("hidden");
-      celebrationBanner.classList.remove("hidden");
-      mainTitle.innerHTML = `Selamat Tahun Baru <span class="gold-text">${TARGET_YEAR}</span>`;
-      mainSubtitle.textContent = isPreviewCelebration
-        ? "Mode pratinjau perayaan 2027 aktif — nikmati pesta kembang api & konfeti!"
-        : "Tahun 2027 telah tiba sesuai zona waktu perangkat Anda!";
+      countdownGrid.classList.add("hidden");
+      celebrationStrip.classList.remove("hidden");
+      mainHeading.textContent = "happy new year 2027!";
+      mainSub.textContent = isPreviewCelebration
+        ? "Pratinjau perayaan 2027 aktif — ketuk amplop untuk membuka bunga & suratmu!"
+        : "Tahun 2027 telah tiba! Ketuk amplop untuk membuka bunga & suratmu.";
 
       if (!hasCelebrated) {
         hasCelebrated = true;
@@ -110,11 +130,10 @@
     hasCelebrated = false;
     document.body.classList.remove("celebrating");
     confettiPieces.length = 0;
-    countdownSection.classList.remove("hidden");
-    celebrationBanner.classList.add("hidden");
-    mainTitle.innerHTML = `Menuju Tahun Baru <span class="gold-text">${TARGET_YEAR}</span>`;
-    mainSubtitle.textContent =
-      "Waktu hitung mundur otomatis menyesuaikan lokasi & zona waktu perangkat Anda.";
+    countdownGrid.classList.remove("hidden");
+    celebrationStrip.classList.add("hidden");
+    mainHeading.textContent = "happy new year, love!";
+    mainSub.textContent = "Ada hadiah tahun baru spesial menunggumu di dalam amplop ini.";
 
     const totalSeconds = Math.floor(diffMs / 1000);
     const days = Math.floor(totalSeconds / 86400);
@@ -135,7 +154,52 @@
     }
   }
 
-  // --- Kanvas Bintang, Roket Kembang Api, dan Konfeti ---
+  /**
+   * Membuat deretan lampu hias kecil mengikuti lengkungan kabel di bagian atas layar.
+   */
+  function initStringLights() {
+    const bulbRow = document.getElementById("bulb-row");
+    const count = 24;
+    for (let i = 0; i < count; i++) {
+      const bulb = document.createElement("span");
+      bulb.className = "bulb";
+      const pct = ((i + 0.5) / count) * 100;
+      const curveOffset = Math.abs(Math.sin((i / count) * Math.PI * 3)) * 22;
+      bulb.style.left = `${pct}%`;
+      bulb.style.top = `${14 + curveOffset}px`;
+      bulb.style.animationDelay = `${(i * 0.18).toFixed(2)}s`;
+      bulbRow.appendChild(bulb);
+    }
+  }
+
+  // Navigasi Amplop & Hadiah
+  openEnvelopeBtn.addEventListener("click", () => {
+    showView("open");
+    launchBurstCluster(2, false, false);
+  });
+
+  closeEnvelopeBtn.addEventListener("click", () => {
+    showView("closed");
+  });
+
+  pickFlowersBtn.addEventListener("click", () => {
+    showView("flowers");
+    launchBurstCluster(2, false, false);
+  });
+
+  pickLetterBtn.addEventListener("click", () => {
+    showView("letter");
+    launchBurstCluster(2, false, false);
+  });
+
+  backButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-back-to") || "open";
+      showView(target);
+    });
+  });
+
+  // --- Kanvas Bintang, Kembang Api & Konfeti ---
   const canvas = document.getElementById("sky-canvas");
   const ctx = canvas.getContext("2d");
   const stars = [];
@@ -164,15 +228,28 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     stars.length = 0;
-    const starCount = Math.min(150, Math.floor((width * height) / 10000));
+    const starCount = Math.min(170, Math.floor((width * height) / 8500));
     for (let i = 0; i < starCount; i++) {
+      // Konsentrasi kilau emas ekstra di sudut kiri & kanan bawah seperti pada referensi
+      const isCornerSparkle = i < 40;
+      const onLeft = i % 2 === 0;
+      const x = isCornerSparkle
+        ? onLeft
+          ? Math.random() * width * 0.28
+          : width - Math.random() * width * 0.28
+        : Math.random() * width;
+      const y = isCornerSparkle
+        ? height - Math.random() * height * 0.34
+        : Math.random() * height;
+
       stars.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        radius: Math.random() * 1.5 + 0.4,
-        alpha: Math.random() * 0.6 + 0.25,
+        x,
+        y,
+        radius: isCornerSparkle ? Math.random() * 2.2 + 0.8 : Math.random() * 1.5 + 0.4,
+        alpha: isCornerSparkle ? Math.random() * 0.7 + 0.3 : Math.random() * 0.55 + 0.2,
         phase: Math.random() * Math.PI * 2,
-        speed: Math.random() * 0.02 + 0.008,
+        speed: Math.random() * 0.025 + 0.01,
+        gold: isCornerSparkle || Math.random() < 0.35,
       });
     }
   }
@@ -180,12 +257,12 @@
   function createFirework(x, y, grand = false) {
     const palette = palettes[Math.floor(Math.random() * palettes.length)];
     const secondaryPalette = palettes[Math.floor(Math.random() * palettes.length)];
-    const count = grand ? 72 : 48;
+    const count = grand ? 72 : 44;
     const isRing = Math.random() < 0.35;
 
     for (let i = 0; i < count; i++) {
       const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.12;
-      const baseSpeed = isRing ? 4.4 : Math.random() * 4.8 + 1.8;
+      const baseSpeed = isRing ? 4.4 : Math.random() * 4.8 + 1.7;
       const color =
         i % 3 === 0
           ? secondaryPalette[Math.floor(Math.random() * secondaryPalette.length)]
@@ -201,29 +278,9 @@
         alpha: 1,
         decay: Math.random() * 0.013 + 0.01,
         color,
-        size: Math.random() * 2.3 + 1.5,
+        size: Math.random() * 2.2 + 1.4,
         twinkle: Math.random() < 0.45,
       });
-    }
-
-    if (grand) {
-      for (let i = 0; i < 22; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 2.2 + 0.5;
-        particles.push({
-          x,
-          y,
-          prevX: x,
-          prevY: y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          alpha: 1,
-          decay: 0.016,
-          color: "#ffffff",
-          size: 1.6,
-          twinkle: true,
-        });
-      }
     }
   }
 
@@ -279,7 +336,7 @@
   function triggerGrandCelebration() {
     launchBurstCluster(5, false, true);
     launchBurstCluster(4, true, true);
-    spawnConfetti(130);
+    spawnConfetti(120);
   }
 
   function renderFrame() {
@@ -288,8 +345,11 @@
 
       for (const star of stars) {
         star.phase += star.speed;
-        const twinkle = star.alpha + Math.sin(star.phase) * 0.22;
-        ctx.fillStyle = `rgba(248, 250, 252, ${Math.max(0.08, Math.min(1, twinkle))})`;
+        const twinkle = star.alpha + Math.sin(star.phase) * 0.25;
+        const alpha = Math.max(0.08, Math.min(1, twinkle));
+        ctx.fillStyle = star.gold
+          ? `rgba(253, 230, 138, ${alpha})`
+          : `rgba(248, 250, 252, ${alpha})`;
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
         ctx.fill();
@@ -400,6 +460,7 @@
 
   window.addEventListener("resize", resizeCanvas);
 
+  initStringLights();
   resizeCanvas();
   updateCountdown();
   setInterval(updateCountdown, 250);

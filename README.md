@@ -1,13 +1,15 @@
-# Countdown Tahun Baru 2026 → 2027
+# Happy New Year 2027 — Countdown & Amplop Hadiah
 
-Halaman hitung mundur Tahun Baru **2026 ke 2027** yang secara otomatis menyesuaikan waktu dengan **lokasi dan zona waktu perangkat** pengguna.
+Halaman hitung mundur Tahun Baru **2026 ke 2027** bertema malam biru-keemasan lengkap dengan lampu hias, kilau emas, dan **amplop hadiah interaktif** berisi **buket bunga mawar** serta **surat Tahun Baru 2027**.
 
 ## Fitur Utama
 
-- **Deteksi Zona Waktu Perangkat Otomatis**: Menghitung mundur menuju `1 Januari 2027 00:00:00` berdasarkan zona waktu lokal perangkat (`new Date(2027, 0, 1, 0, 0, 0, 0)` dan `Intl.DateTimeFormat().resolvedOptions().timeZone`), serta menampilkan nama zona waktu IANA dan offset UTC (contoh: `Asia/Makassar (WITA • UTC+08:00)`).
-- **Jam Lokal Real-Time**: Menampilkan tanggal dan jam lokal perangkat secara langsung.
-- **Perayaan & Pratinjau 2027 yang Meriah**: Menampilkan banner perayaan `2027` dengan gradien berkilau, hujan konfeti warna-warni, serta roket dan kembang api bertingkat di kanvas (otomatis aktif saat tahun baru tiba atau melalui tombol **Pratinjau 2027**).
-- **Desain Responsif**: Tampilan modern dengan nuansa malam pergantian tahun yang nyaman di desktop maupun ponsel.
+- **Countdown & Zona Waktu Perangkat Otomatis**: Menghitung mundur menuju `1 Januari 2027 00:00:00` sesuai lokasi & zona waktu perangkat pengguna (`Intl.DateTimeFormat().resolvedOptions().timeZone`), dilengkapi jam lokal real-time.
+- **Amplop Hadiah Interaktif**:
+  - **Amplop Tertutup**: Ketuk amplop berpita untuk membukanya.
+  - **Pilih Hadiah (`pick a gift`)**: Berisi dua hadiah spesial Tahun Baru—**Buket Bunga Mawar** dan **Surat Ucapan 2027** (tanpa boneka).
+  - **Tampilan Bunga & Surat**: Setiap hadiah memiliki tampilan khusus dengan catatan tempel/kertas surat vintage dan tombol `BACK ◀`.
+- **Perayaan & Pratinjau 2027 Meriah**: Kembang api roket bertingkat dan hujan konfeti warna-warni yang otomatis aktif saat pergantian tahun atau melalui tombol **Pratinjau 2027**.
 
 ## Cara Menjalankan
 

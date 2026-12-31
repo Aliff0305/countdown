@@ -3,94 +3,399 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Countdown Tahun Baru 2026 → 2027</title>
+  <title>Happy New Year 2027 — Countdown &amp; Amplop Hadiah</title>
   <meta
     name="description"
-    content="Hitung mundur Tahun Baru 2026 ke 2027 yang otomatis menyesuaikan zona waktu dan lokasi perangkat Anda."
+    content="Hitung mundur Tahun Baru 2026 ke 2027 yang menyesuaikan zona waktu perangkat, lengkap dengan amplop interaktif berisi buket bunga dan surat tahun baru."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Great+Vibes&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Reusable SVG Symbols (Buket Bunga Mawar & Renda Vintage) -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="kraftBack" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#d8b589" />
+        <stop offset="100%" stop-color="#b48554" />
+      </linearGradient>
+      <linearGradient id="kraftFront" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#e5c79e" />
+        <stop offset="100%" stop-color="#c39563" />
+      </linearGradient>
+      <radialGradient id="roseGradA" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#f87171" />
+        <stop offset="45%" stop-color="#dc2626" />
+        <stop offset="100%" stop-color="#7f1d1d" />
+      </radialGradient>
+      <radialGradient id="roseGradB" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#ef4444" />
+        <stop offset="55%" stop-color="#b91c1c" />
+        <stop offset="100%" stop-color="#651010" />
+      </radialGradient>
+
+      <symbol id="rose-bouquet-art" viewBox="0 0 260 300">
+        <!-- Back Kraft Paper Cone -->
+        <polygon points="36,120 130,32 224,120 156,282 104,282" fill="url(#kraftBack)" stroke="#9a6e41" stroke-width="1.5" />
+        <polygon points="56,124 130,52 204,124 148,255 112,255" fill="#c9a072" opacity="0.55" />
+
+        <!-- Foliage & Eucalyptus -->
+        <g fill="#2d5a3f" stroke="#1d3b29" stroke-width="1">
+          <ellipse cx="70" cy="84" rx="22" ry="11" transform="rotate(-38 70 84)" />
+          <ellipse cx="190" cy="84" rx="22" ry="11" transform="rotate(38 190 84)" />
+          <ellipse cx="52" cy="118" rx="20" ry="10" transform="rotate(-18 52 118)" />
+          <ellipse cx="208" cy="118" rx="20" ry="10" transform="rotate(18 208 118)" />
+          <ellipse cx="130" cy="54" rx="18" ry="10" transform="rotate(-8 130 54)" />
+        </g>
+        <g fill="#427957">
+          <ellipse cx="86" cy="70" rx="15" ry="8" transform="rotate(-28 86 70)" />
+          <ellipse cx="174" cy="70" rx="15" ry="8" transform="rotate(28 174 70)" />
+          <ellipse cx="64" cy="140" rx="16" ry="8" transform="rotate(10 64 140)" />
+          <ellipse cx="196" cy="140" rx="16" ry="8" transform="rotate(-10 196 140)" />
+        </g>
+
+        <!-- Cluster of Red Roses -->
+        <g>
+          <!-- Outer roses -->
+          <g transform="translate(88, 92)">
+            <circle r="24" fill="url(#roseGradB)" />
+            <path d="M-12,-4 C-8,-16 10,-16 13,-3 C15,8 2,14 -8,9 C-14,5 -12,-3 -4,-6 C4,-9 9,-2 5,3" fill="none" stroke="#fca5a5" stroke-width="1.6" opacity="0.7" stroke-linecap="round" />
+          </g>
+          <g transform="translate(172, 92)">
+            <circle r="24" fill="url(#roseGradA)" />
+            <path d="M-12,-4 C-8,-16 10,-16 13,-3 C15,8 2,14 -8,9 C-14,5 -12,-3 -4,-6 C4,-9 9,-2 5,3" fill="none" stroke="#fecaca" stroke-width="1.6" opacity="0.7" stroke-linecap="round" />
+          </g>
+          <g transform="translate(130, 76)">
+            <circle r="25" fill="url(#roseGradA)" />
+            <path d="M-13,-4 C-9,-17 11,-17 14,-3 C16,9 2,15 -9,10 C-15,5 -13,-3 -4,-7 C4,-10 10,-2 5,3" fill="none" stroke="#fecaca" stroke-width="1.8" opacity="0.75" stroke-linecap="round" />
+          </g>
+          <g transform="translate(72, 130)">
+            <circle r="23" fill="url(#roseGradA)" />
+            <path d="M-11,-3 C-7,-14 9,-14 12,-2 C14,8 1,13 -8,8" fill="none" stroke="#fecaca" stroke-width="1.5" opacity="0.7" stroke-linecap="round" />
+          </g>
+          <g transform="translate(188, 130)">
+            <circle r="23" fill="url(#roseGradB)" />
+            <path d="M-11,-3 C-7,-14 9,-14 12,-2 C14,8 1,13 -8,8" fill="none" stroke="#fca5a5" stroke-width="1.5" opacity="0.7" stroke-linecap="round" />
+          </g>
+          <!-- Center & Lower roses -->
+          <g transform="translate(110, 124)">
+            <circle r="25" fill="url(#roseGradB)" />
+            <path d="M-13,-4 C-9,-17 11,-17 14,-3 C16,9 2,15 -9,10 C-15,5 -13,-3 -4,-7" fill="none" stroke="#fecaca" stroke-width="1.7" opacity="0.75" stroke-linecap="round" />
+          </g>
+          <g transform="translate(152, 124)">
+            <circle r="25" fill="url(#roseGradA)" />
+            <path d="M-13,-4 C-9,-17 11,-17 14,-3 C16,9 2,15 -9,10 C-15,5 -13,-3 -4,-7" fill="none" stroke="#fecaca" stroke-width="1.7" opacity="0.75" stroke-linecap="round" />
+          </g>
+          <g transform="translate(130, 152)">
+            <circle r="24" fill="url(#roseGradB)" />
+            <path d="M-12,-4 C-8,-16 10,-16 13,-3 C15,8 2,14 -8,9" fill="none" stroke="#fecaca" stroke-width="1.6" opacity="0.7" stroke-linecap="round" />
+          </g>
+          <g transform="translate(94, 156)">
+            <circle r="20" fill="url(#roseGradA)" />
+            <path d="M-9,-3 C-6,-12 8,-12 10,-2 C11,6 1,10 -6,6" fill="none" stroke="#fecaca" stroke-width="1.4" opacity="0.65" stroke-linecap="round" />
+          </g>
+          <g transform="translate(166, 156)">
+            <circle r="20" fill="url(#roseGradB)" />
+            <path d="M-9,-3 C-6,-12 8,-12 10,-2 C11,6 1,10 -6,6" fill="none" stroke="#fca5a5" stroke-width="1.4" opacity="0.65" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- Baby's breath accents -->
+        <g fill="#fef3c7" opacity="0.9">
+          <circle cx="92" cy="64" r="2.6" />
+          <circle cx="168" cy="64" r="2.6" />
+          <circle cx="56" cy="108" r="2.4" />
+          <circle cx="204" cy="108" r="2.4" />
+          <circle cx="130" cy="104" r="2.5" />
+          <circle cx="116" cy="172" r="2.2" />
+          <circle cx="146" cy="172" r="2.2" />
+        </g>
+
+        <!-- Front Kraft Wrapping Fold -->
+        <polygon points="56,144 130,206 112,286 98,286" fill="url(#kraftFront)" stroke="#a3774a" stroke-width="1.2" />
+        <polygon points="204,144 130,206 148,286 162,286" fill="#dfb98b" stroke="#a3774a" stroke-width="1.2" />
+        <polygon points="82,188 130,214 178,188 154,286 106,286" fill="url(#kraftFront)" stroke="#9a6e41" stroke-width="1.2" />
+
+        <!-- Satin Ribbon Bow -->
+        <g transform="translate(130, 232)">
+          <path d="M-6,4 L-22,34 L-10,30 L-2,6 Z" fill="#991b1b" />
+          <path d="M6,4 L22,34 L10,30 L2,6 Z" fill="#b91c1c" />
+          <ellipse cx="-17" cy="-2" rx="16" ry="9" transform="rotate(-14 -17 -2)" fill="#dc2626" stroke="#991b1b" stroke-width="1" />
+          <ellipse cx="17" cy="-2" rx="16" ry="9" transform="rotate(14 17 -2)" fill="#dc2626" stroke="#991b1b" stroke-width="1" />
+          <circle cx="0" cy="0" r="7" fill="#ef4444" stroke="#991b1b" stroke-width="1.2" />
+        </g>
+      </symbol>
+
+      <symbol id="lace-doily" viewBox="0 0 160 160">
+        <g fill="none" stroke="rgba(255,250,240,0.65)">
+          <circle cx="80" cy="80" r="72" stroke-width="1.5" stroke-dasharray="4 5" />
+          <circle cx="80" cy="80" r="60" stroke-width="2" stroke-dasharray="10 4" />
+          <circle cx="80" cy="80" r="46" stroke-width="1.4" stroke-dasharray="3 4" />
+          <circle cx="80" cy="80" r="30" stroke-width="1.6" />
+          <circle cx="80" cy="80" r="14" stroke-width="1.2" />
+          <path d="M80,8 L80,152 M8,80 L152,80 M29,29 L131,131 M131,29 L29,131" stroke-width="0.9" opacity="0.5" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Kanvas Langit Malam, Bintang, Kembang Api & Konfeti -->
   <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Lampu Hias Tahun Baru di Bagian Atas -->
+  <div class="string-lights" aria-hidden="true">
+    <svg viewBox="0 0 1200 76" preserveAspectRatio="none">
+      <path d="M0,12 Q150,58 300,16 T600,18 T900,16 T1200,14" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+      <path d="M0,24 Q180,68 360,24 T720,24 T1080,22 L1200,32" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+    </svg>
+    <div class="bulb-row" id="bulb-row"></div>
+  </div>
+
+  <!-- Efek Cahaya Sudut -->
   <div class="ambient-glow ambient-glow-left" aria-hidden="true"></div>
   <div class="ambient-glow ambient-glow-right" aria-hidden="true"></div>
   <div class="ambient-glow ambient-glow-center" aria-hidden="true"></div>
 
-  <main class="container">
-    <header class="hero">
-      <div class="year-pill" aria-label="Transisi tahun 2026 ke 2027">
-        <span class="year-old">2026</span>
-        <span class="year-arrow" aria-hidden="true">→</span>
-        <span class="year-new">2027</span>
+  <main class="stage">
+    <!-- Panel Countdown & Lokasi Perangkat (Selalu Tersedia) -->
+    <section class="countdown-hud" id="countdown-hud" aria-label="Hitung mundur Tahun Baru 2027">
+      <div class="hud-top">
+        <div class="year-pill">
+          <span class="year-old">2026</span>
+          <span class="year-arrow" aria-hidden="true">→</span>
+          <span class="year-new">2027</span>
+        </div>
+        <div class="hud-location" id="timezone-display">Mendeteksi lokasi...</div>
+        <div class="hud-clock mono" id="local-clock">--:--:--</div>
       </div>
 
-      <h1 id="main-title" class="title">
-        Menuju Tahun Baru <span class="gold-text">2027</span>
-      </h1>
-      <p id="main-subtitle" class="subtitle">
-        Waktu hitung mundur otomatis menyesuaikan lokasi &amp; zona waktu perangkat Anda.
-      </p>
-    </header>
+      <div id="countdown-grid" class="countdown-grid">
+        <article class="time-card">
+          <div class="time-value" id="days">00</div>
+          <div class="time-label">Hari</div>
+        </article>
+        <article class="time-card">
+          <div class="time-value" id="hours">00</div>
+          <div class="time-label">Jam</div>
+        </article>
+        <article class="time-card">
+          <div class="time-value" id="minutes">00</div>
+          <div class="time-label">Menit</div>
+        </article>
+        <article class="time-card">
+          <div class="time-value" id="seconds">00</div>
+          <div class="time-label">Detik</div>
+        </article>
+      </div>
 
-    <section id="countdown-section" class="countdown-grid" aria-label="Hitung mundur menuju 2027">
-      <article class="time-card">
-        <div class="time-value" id="days">00</div>
-        <div class="time-label">Hari</div>
-      </article>
-      <article class="time-card">
-        <div class="time-value" id="hours">00</div>
-        <div class="time-label">Jam</div>
-      </article>
-      <article class="time-card">
-        <div class="time-value" id="minutes">00</div>
-        <div class="time-label">Menit</div>
-      </article>
-      <article class="time-card">
-        <div class="time-value" id="seconds">00</div>
-        <div class="time-label">Detik</div>
-      </article>
-    </section>
-
-    <section id="celebration-banner" class="celebration-banner hidden" aria-live="polite">
-      <div class="celebration-sparkles" aria-hidden="true">✨ 🎆 🥂 🎊 ✨</div>
-      <div class="celebration-badge">🎉 1 Januari 2027 • 00:00:00</div>
-      <div class="celebration-year" aria-hidden="true">2027</div>
-      <h2 class="celebration-heading">Selamat Tahun Baru 2027!</h2>
-      <p class="celebration-text">
-        2026 telah usai! Semoga tahun baru ini dipenuhi kebahagiaan, kesehatan, keberanian baru,
-        dan pencapaian luar biasa di setiap langkah Anda.
-      </p>
-      <div class="celebration-tags" aria-hidden="true">
-        <span>✨ Babak Baru</span>
-        <span>🚀 Harapan Baru</span>
-        <span>🌟 Momen Spesial</span>
+      <div id="celebration-strip" class="celebration-strip hidden" aria-live="polite">
+        <span class="celebration-strip-badge">🎉 1 Januari 2027</span>
+        <strong>Selamat Tahun Baru 2027!</strong>
+        <span>Pesta kembang api &amp; konfeti aktif sesuai waktu lokal Anda.</span>
       </div>
     </section>
 
-    <section class="location-panel" aria-label="Informasi zona waktu perangkat">
-      <div class="location-item">
-        <span class="location-icon" aria-hidden="true">📍</span>
-        <div>
-          <div class="location-kicker">Zona Waktu Perangkat</div>
-          <div class="location-value" id="timezone-display">Mendeteksi lokasi...</div>
+    <!-- TAMPILAN 1: Amplop Tertutup -->
+    <section id="view-closed" class="view active" aria-label="Amplop tahun baru tertutup">
+      <h1 class="script-title" id="main-heading">happy new year, love!</h1>
+      <p class="hero-sub" id="main-sub">
+        Ada hadiah tahun baru spesial menunggumu di dalam amplop ini.
+      </p>
+
+      <button
+        type="button"
+        id="open-envelope-btn"
+        class="closed-envelope-btn"
+        aria-label="Ketuk untuk membuka amplop"
+      >
+        <svg class="closed-envelope-svg" viewBox="0 0 360 250" role="img" aria-label="Amplop dengan pita dan bunga mawar">
+          <g transform="translate(180,125) rotate(-4) translate(-180,-125)">
+            <!-- Body Amplop -->
+            <rect x="28" y="34" width="304" height="186" rx="10" fill="#efe3ca" stroke="#d5c29d" stroke-width="2" />
+            <!-- Lipatan Amplop -->
+            <polygon points="28,34 180,136 332,34" fill="#f7eed9" stroke="#d7c4a1" stroke-width="1.8" />
+            <polygon points="28,220 144,124 216,124 332,220" fill="#e5d4b2" opacity="0.7" />
+            <line x1="28" y1="220" x2="146" y2="122" stroke="#d3bf99" stroke-width="1.6" />
+            <line x1="332" y1="220" x2="214" y2="122" stroke="#d3bf99" stroke-width="1.6" />
+
+            <!-- Hiasan Daun Eucalyptus & Mawar Kering -->
+            <g transform="translate(64, 52) rotate(-24)">
+              <line x1="0" y1="68" x2="0" y2="0" stroke="#6f8772" stroke-width="2.5" />
+              <ellipse cx="-12" cy="18" rx="11" ry="7" fill="#89a28c" transform="rotate(-25 -12 18)" />
+              <ellipse cx="12" cy="26" rx="11" ry="7" fill="#77907a" transform="rotate(25 12 26)" />
+              <ellipse cx="-13" cy="40" rx="12" ry="7.5" fill="#90a993" transform="rotate(-20 -13 40)" />
+              <ellipse cx="12" cy="48" rx="11" ry="7" fill="#7b947e" transform="rotate(20 12 48)" />
+            </g>
+
+            <g transform="translate(262, 72) rotate(18)">
+              <line x1="0" y1="54" x2="0" y2="0" stroke="#5d725f" stroke-width="2.8" />
+              <ellipse cx="-11" cy="26" rx="11" ry="6" fill="#6f8772" transform="rotate(-32 -11 26)" />
+              <circle cx="0" cy="0" r="18" fill="#a87972" />
+              <path d="M-9,-3 C-5,-12 8,-12 10,-2 C11,6 1,10 -6,6" fill="none" stroke="#e4c3be" stroke-width="1.5" />
+            </g>
+
+            <!-- Hati Kecil -->
+            <path d="M126,76 C126,72 120,72 120,76 C120,80 126,84 126,84 C126,84 132,80 132,76 C132,72 126,72 126,76 Z" fill="#9c7a69" opacity="0.8" />
+            <path d="M214,174 C214,170 208,170 208,174 C208,178 214,182 214,182 C214,182 220,178 220,174 C220,170 214,170 214,174 Z" fill="#9c7a69" opacity="0.8" />
+
+            <!-- Pita Satin & Segel Lilin -->
+            <path d="M28,118 Q180,148 332,118 L332,132 Q180,162 28,132 Z" fill="#bfa194" opacity="0.92" />
+            <ellipse cx="146" cy="130" rx="28" ry="12" transform="rotate(-14 146 130)" fill="#b29284" stroke="#96776a" stroke-width="1.2" />
+            <ellipse cx="214" cy="130" rx="28" ry="12" transform="rotate(14 214 130)" fill="#b29284" stroke="#96776a" stroke-width="1.2" />
+            <path d="M172,140 L146,192 L162,188 L178,144 Z" fill="#a28375" />
+            <path d="M188,140 L214,192 L198,188 L182,144 Z" fill="#b49587" />
+            <circle cx="180" cy="132" r="19" fill="#9d7463" stroke="#7d5849" stroke-width="2" />
+            <circle cx="180" cy="132" r="13" fill="none" stroke="#c7a08e" stroke-width="1.4" opacity="0.7" />
+          </g>
+        </svg>
+      </button>
+
+      <p class="tap-prompt">Tap to open! ✨</p>
+    </section>
+
+    <!-- TAMPILAN 2: Amplop Terbuka ("Pick a gift" — Hanya Bunga & Surat, Tanpa Boneka) -->
+    <section id="view-open" class="view hidden" aria-label="Pilih hadiah dari dalam amplop">
+      <div class="open-envelope-stage">
+        <!-- Bagian Belakang Amplop -->
+        <div class="envelope-back-flap"></div>
+        <div class="envelope-back-body"></div>
+
+        <!-- Isi Amplop: HANYA Bunga & Surat -->
+        <div class="envelope-contents">
+          <button
+            type="button"
+            id="pick-flowers-btn"
+            class="gift-item gift-flowers"
+            aria-label="Pilih buket bunga"
+          >
+            <span class="gift-tooltip">💐 Buka Bunga</span>
+            <svg class="gift-bouquet-svg" viewBox="0 0 260 300">
+              <use href="#rose-bouquet-art" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="pick-letter-btn"
+            class="gift-item gift-letter"
+            aria-label="Pilih surat tahun baru"
+          >
+            <span class="gift-tooltip">💌 Baca Surat</span>
+            <div class="mini-letter-card">
+              <div class="mini-letter-header">happy new year 2027!</div>
+              <div class="mini-letter-lines">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="mini-letter-seal">2027</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Saku Depan Amplop -->
+        <div class="envelope-front-pocket">
+          <span class="pick-label">pick a gift</span>
         </div>
       </div>
-      <div class="location-divider" aria-hidden="true"></div>
-      <div class="location-item">
-        <span class="location-icon" aria-hidden="true">🕒</span>
-        <div>
-          <div class="location-kicker">Waktu Lokal Saat Ini</div>
-          <div class="location-value mono" id="local-clock">--:--:--</div>
-        </div>
-      </div>
+
+      <button type="button" id="close-envelope-btn" class="btn-subtle">
+        ✉️ Tutup Amplop
+      </button>
     </section>
 
+    <!-- TAMPILAN 3A: Hadiah Bunga ("Flowers for you") -->
+    <section id="view-flowers" class="view hidden" aria-label="Buket bunga dan catatan tahun baru">
+      <div class="flowers-layout">
+        <div class="flowers-showcase">
+          <svg class="flowers-large-svg" viewBox="0 0 260 300" role="img" aria-label="Buket bunga mawar merah">
+            <use href="#rose-bouquet-art" />
+          </svg>
+          <p class="flowers-caption">Flowers for you</p>
+        </div>
+
+        <div class="pinned-note-wrap">
+          <article class="pinned-note">
+            <div class="push-pin" aria-hidden="true"></div>
+            <h2 class="note-greeting">flowers for you, happy new year 2027! 🌷</h2>
+            <p class="note-body">
+              pengingat kecil di awal tahun baru bahwa kamu selalu disayangi, dihargai, dan
+              diapresiasi. seperti bunga-bunga ini, semoga setiap harimu di tahun 2027 selalu
+              dipenuhi keindahan, kebahagiaan, kesehatan, dan kehangatan. kamu pantas
+              mendapatkan semua hal indah di dunia ini! ✨
+            </p>
+          </article>
+
+          <button type="button" class="btn-back" data-back-to="open">
+            BACK ◀
+          </button>
+        </div>
+      </div>
+
+      <div class="corner-rose" aria-hidden="true">🌹</div>
+    </section>
+
+    <!-- TAMPILAN 3B: Hadiah Surat ("My Dearest / Tahun Baru 2027") -->
+    <section id="view-letter" class="view hidden" aria-label="Surat ucapan Tahun Baru 2027">
+      <div class="letter-stage">
+        <svg class="doily doily-left" viewBox="0 0 160 160" aria-hidden="true">
+          <use href="#lace-doily" />
+        </svg>
+        <svg class="doily doily-right" viewBox="0 0 160 160" aria-hidden="true">
+          <use href="#lace-doily" />
+        </svg>
+
+        <article class="parchment-letter">
+          <div class="letter-seal" aria-hidden="true">
+            <span class="seal-wax">27</span>
+          </div>
+
+          <div class="letter-stamp" aria-hidden="true">
+            <div class="stamp-inner">
+              <span>NEW YEAR</span>
+              <strong>2027</strong>
+              <span>★ ★ ★</span>
+            </div>
+          </div>
+
+          <div class="letter-date">1 Januari 2027</div>
+          <h2 class="letter-salutation">My Dearest,</h2>
+
+          <div class="letter-paragraphs">
+            <p>
+              happy new year 2027! ✨
+              satu tahun lagi terlewati adalah berkah yang selalu layak disyukuri. terima kasih
+              sudah bertahan, bertumbuh, dan menjadikan perjalanan sepanjang 2026 terasa lebih
+              bermakna.
+            </p>
+            <p>
+              semoga tahun 2027 membawa lebih banyak kebahagiaan, langkah yang mantap, kesehatan,
+              dan kenangan indah. apa pun tantangan yang datang nanti, semoga kita terus
+              melangkah bersama dengan hati yang penuh syukur dan harapan baru.
+            </p>
+            <p>
+              kita mungkin tidak tahu seluruh kejutan yang disiapkan tahun ini, tetapi satu hal
+              pasti: mari rayakan setiap momen kecil dengan tawa, cinta, dan semangat baru. cheers
+              to a wonderful 2027! 🥂💛
+            </p>
+          </div>
+
+          <div class="letter-signoff">
+            <span>with all my heart,</span>
+            <strong>Selamat Tahun Baru 2027</strong>
+          </div>
+        </article>
+      </div>
+
+      <button type="button" class="btn-back" data-back-to="open">
+        BACK ◀
+      </button>
+    </section>
+
+    <!-- Kontrol Perayaan -->
     <footer class="actions">
       <button type="button" id="fireworks-btn" class="btn-secondary">
         ✨ Luncurkan Kembang Api
