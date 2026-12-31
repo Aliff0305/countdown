@@ -135,7 +135,7 @@
       celebrationStrip.classList.remove("hidden");
       lockFeedback.classList.add("hidden");
       tapPrompt.textContent = "Tap to open! ✨";
-      mainHeading.textContent = "happy new year 2027!";
+      mainHeading.textContent = "happy new year 2027, Nawa!";
       mainSub.textContent = isPreviewCelebration
         ? "Pratinjau perayaan 2027 aktif — ketuk amplop untuk membuka bunga & suratmu!"
         : "Tahun 2027 telah tiba! Ketuk amplop untuk membuka bunga & suratmu.";
@@ -157,7 +157,7 @@
     countdownGrid.classList.remove("hidden");
     celebrationStrip.classList.add("hidden");
     tapPrompt.textContent = "🔒 Terkunci hingga 1 Jan 2027, 00:00 waktu lokal";
-    mainHeading.textContent = "happy new year, love!";
+    mainHeading.textContent = "happy new year, Nawa!";
     mainSub.textContent =
       "Amplop hadiah spesial ini baru bisa dibuka saat sudah memasuki Tahun Baru 2027.";
 
