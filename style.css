@@ -10,6 +10,7 @@
   --gold-400: #fbbf24;
   --gold-500: #f59e0b;
   --accent-indigo: #6366f1;
+  --accent-rose: #f43f5e;
   --radius-lg: 22px;
   --radius-md: 16px;
 }
@@ -37,6 +38,11 @@ body {
   overflow-x: hidden;
   padding: 28px 18px;
   position: relative;
+  transition: background 0.6s ease;
+}
+
+body.celebrating {
+  background: radial-gradient(circle at 50% 15%, #2a194d 0%, #121536 45%, #050712 100%);
 }
 
 #sky-canvas {
@@ -57,6 +63,7 @@ body {
   opacity: 0.24;
   z-index: 0;
   pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
 .ambient-glow-left {
@@ -69,6 +76,30 @@ body {
   bottom: -160px;
   right: -120px;
   background: var(--accent-indigo);
+}
+
+.ambient-glow-center {
+  top: 50%;
+  left: 50%;
+  width: 540px;
+  height: 540px;
+  transform: translate(-50%, -50%) scale(0.8);
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.55), rgba(244, 63, 94, 0.35));
+  opacity: 0;
+}
+
+body.celebrating .ambient-glow-left {
+  opacity: 0.38;
+}
+
+body.celebrating .ambient-glow-right {
+  opacity: 0.38;
+  background: var(--accent-rose);
+}
+
+body.celebrating .ambient-glow-center {
+  opacity: 0.26;
+  transform: translate(-50%, -50%) scale(1.1);
 }
 
 .container {
@@ -188,93 +219,130 @@ body {
 }
 
 .celebration-banner {
+  position: relative;
   width: 100%;
-  background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(99, 102, 241, 0.16));
-  border: 1px solid rgba(251, 191, 36, 0.45);
+  background: linear-gradient(
+    135deg,
+    rgba(251, 191, 36, 0.2) 0%,
+    rgba(244, 63, 94, 0.16) 50%,
+    rgba(99, 102, 241, 0.2) 100%
+  );
+  border: 1.5px solid rgba(252, 211, 77, 0.6);
   border-radius: var(--radius-lg);
-  padding: 32px 24px;
-  backdrop-filter: blur(16px);
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
-  animation: popIn 0.45s ease;
+  padding: 36px 26px 32px;
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.5),
+    0 0 42px rgba(251, 191, 36, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+  animation: popIn 0.5s cubic-bezier(0.22, 1, 0.36, 1), festivePulse 3.4s ease-in-out infinite;
+}
+
+.celebration-banner::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 70deg,
+    rgba(255, 255, 255, 0.14) 90deg,
+    transparent 110deg 360deg
+  );
+  animation: shimmerSweep 6s linear infinite;
+  pointer-events: none;
+}
+
+.celebration-sparkles {
+  font-size: 1.35rem;
+  letter-spacing: 0.3em;
+  margin-bottom: 12px;
+  animation: floatBob 2.4s ease-in-out infinite;
 }
 
 .celebration-badge {
+  position: relative;
   display: inline-block;
-  padding: 6px 14px;
+  padding: 6px 16px;
   border-radius: 999px;
-  background: rgba(251, 191, 36, 0.18);
-  color: var(--gold-300);
+  background: rgba(251, 191, 36, 0.22);
+  border: 1px solid rgba(252, 211, 77, 0.45);
+  color: var(--gold-100);
   font-size: 0.85rem;
   font-weight: 700;
   margin-bottom: 12px;
 }
 
-.celebration-heading {
-  font-size: clamp(1.7rem, 4vw, 2.5rem);
+.celebration-year {
+  position: relative;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: clamp(3.6rem, 11vw, 5.8rem);
   font-weight: 800;
-  color: var(--gold-100);
-  margin-bottom: 8px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+  background: linear-gradient(
+    90deg,
+    #fef3c7 0%,
+    #fbbf24 25%,
+    #fb7185 50%,
+    #a5b4fc 75%,
+    #fef3c7 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 22px rgba(251, 191, 36, 0.42));
+  animation: gradientFlow 4s linear infinite;
+}
+
+.celebration-heading {
+  position: relative;
+  font-size: clamp(1.7rem, 4vw, 2.45rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 10px;
 }
 
 .celebration-text {
-  color: var(--text-secondary);
-  font-size: 1rem;
-  line-height: 1.6;
+  position: relative;
+  max-width: 580px;
+  margin: 0 auto;
+  color: #e2e8f0;
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.celebration-tags {
+  position: relative;
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.celebration-tags span {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--gold-100);
+  font-size: 0.84rem;
+  font-weight: 600;
 }
 
 .hidden {
   display: none;
 }
 
-.progress-panel,
 .location-panel {
   width: 100%;
   background: var(--surface);
   border: 1px solid var(--surface-border);
   border-radius: var(--radius-md);
   backdrop-filter: blur(14px);
-}
-
-.progress-panel {
-  padding: 18px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.progress-header,
-.progress-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-}
-
-.progress-header {
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.progress-track {
-  width: 100%;
-  height: 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent-indigo), var(--gold-400), var(--gold-100));
-  box-shadow: 0 0 14px rgba(251, 191, 36, 0.55);
-  transition: width 0.4s ease;
-}
-
-.location-panel {
   padding: 16px 22px;
   display: flex;
   align-items: center;
@@ -367,11 +435,49 @@ button:active {
 @keyframes popIn {
   from {
     opacity: 0;
-    transform: scale(0.96);
+    transform: scale(0.93) translateY(8px);
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes festivePulse {
+  0%,
+  100% {
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.5),
+      0 0 36px rgba(251, 191, 36, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  50% {
+    box-shadow:
+      0 24px 65px rgba(0, 0, 0, 0.52),
+      0 0 56px rgba(244, 63, 94, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+}
+
+@keyframes gradientFlow {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes floatBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes shimmerSweep {
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -389,10 +495,5 @@ button:active {
   .location-divider {
     width: 100%;
     height: 1px;
-  }
-
-  .progress-footer {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }

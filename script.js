@@ -1,6 +1,5 @@
 (() => {
   const TARGET_YEAR = 2027;
-  const PREVIOUS_YEAR = 2026;
 
   const daysEl = document.getElementById("days");
   const hoursEl = document.getElementById("hours");
@@ -11,11 +10,6 @@
   const celebrationBanner = document.getElementById("celebration-banner");
   const mainTitle = document.getElementById("main-title");
   const mainSubtitle = document.getElementById("main-subtitle");
-
-  const progressFill = document.getElementById("progress-fill");
-  const progressTrack = document.getElementById("progress-track");
-  const progressPercent = document.getElementById("progress-percent");
-  const targetLocalLabel = document.getElementById("target-local-label");
 
   const timezoneDisplay = document.getElementById("timezone-display");
   const localClock = document.getElementById("local-clock");
@@ -77,9 +71,8 @@
   function updateCountdown() {
     const now = new Date();
 
-    // Target dan awal tahun dihitung menggunakan waktu lokal perangkat,
+    // Target dihitung menggunakan waktu lokal perangkat,
     // sehingga otomatis mengikuti lokasi/zona waktu perangkat saat ini.
-    const startOf2026 = new Date(PREVIOUS_YEAR, 0, 1, 0, 0, 0, 0);
     const target2027 = new Date(TARGET_YEAR, 0, 1, 0, 0, 0, 0);
 
     timezoneDisplay.textContent = getDeviceTimezoneInfo(now);
@@ -95,35 +88,28 @@
       hour12: false,
     }).format(now);
 
-    targetLocalLabel.textContent = `Target: 1 Jan ${TARGET_YEAR}, 00:00:00 (${formatUtcOffset(target2027)})`;
-
-    const totalYearMs = target2027.getTime() - startOf2026.getTime();
-    const elapsedMs = Math.max(0, Math.min(totalYearMs, now.getTime() - startOf2026.getTime()));
-    const progressPct = totalYearMs > 0 ? (elapsedMs / totalYearMs) * 100 : 100;
-
-    progressFill.style.width = `${progressPct.toFixed(4)}%`;
-    progressTrack.setAttribute("aria-valuenow", progressPct.toFixed(2));
-    progressPercent.textContent = `${progressPct.toFixed(4)}%`;
-
     const diffMs = target2027.getTime() - now.getTime();
     const isNewYearReached = diffMs <= 0 || isPreviewCelebration;
 
     if (isNewYearReached) {
+      document.body.classList.add("celebrating");
       countdownSection.classList.add("hidden");
       celebrationBanner.classList.remove("hidden");
       mainTitle.innerHTML = `Selamat Tahun Baru <span class="gold-text">${TARGET_YEAR}</span>`;
       mainSubtitle.textContent = isPreviewCelebration
-        ? "Mode pratinjau perayaan aktif. Klik kembali tombol di bawah untuk kembali ke hitung mundur."
+        ? "Mode pratinjau perayaan 2027 aktif — nikmati pesta kembang api & konfeti!"
         : "Tahun 2027 telah tiba sesuai zona waktu perangkat Anda!";
 
       if (!hasCelebrated) {
         hasCelebrated = true;
-        launchBurstCluster(4);
+        triggerGrandCelebration();
       }
       return;
     }
 
     hasCelebrated = false;
+    document.body.classList.remove("celebrating");
+    confettiPieces.length = 0;
     countdownSection.classList.remove("hidden");
     celebrationBanner.classList.add("hidden");
     mainTitle.innerHTML = `Menuju Tahun Baru <span class="gold-text">${TARGET_YEAR}</span>`;
@@ -149,16 +135,25 @@
     }
   }
 
-  // --- Kanvas Bintang & Kembang Api ---
+  // --- Kanvas Bintang, Roket Kembang Api, dan Konfeti ---
   const canvas = document.getElementById("sky-canvas");
   const ctx = canvas.getContext("2d");
   const stars = [];
+  const rockets = [];
   const particles = [];
-  const colors = ["#fde68a", "#fbbf24", "#f59e0b", "#93c5fd", "#c4b5fd", "#fda4af"];
+  const confettiPieces = [];
+  const palettes = [
+    ["#fde68a", "#fbbf24", "#f59e0b"],
+    ["#fda4af", "#fb7185", "#f43f5e"],
+    ["#93c5fd", "#60a5fa", "#a5b4fc"],
+    ["#6ee7b7", "#34d399", "#fde047"],
+    ["#f0abfc", "#c084fc", "#f9a8d4"],
+  ];
+  const confettiColors = ["#fbbf24", "#fb7185", "#60a5fa", "#34d399", "#c084fc", "#fef08a"];
 
   let width = 0;
   let height = 0;
-  let autoFireworkTimer = 0;
+  let celebrationFrame = 0;
 
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -169,7 +164,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     stars.length = 0;
-    const starCount = Math.min(140, Math.floor((width * height) / 11000));
+    const starCount = Math.min(150, Math.floor((width * height) / 10000));
     for (let i = 0; i < starCount; i++) {
       stars.push({
         x: Math.random() * width,
@@ -182,31 +177,109 @@
     }
   }
 
-  function createFirework(x, y) {
-    const count = 42;
-    const color = colors[Math.floor(Math.random() * colors.length)];
+  function createFirework(x, y, grand = false) {
+    const palette = palettes[Math.floor(Math.random() * palettes.length)];
+    const secondaryPalette = palettes[Math.floor(Math.random() * palettes.length)];
+    const count = grand ? 72 : 48;
+    const isRing = Math.random() < 0.35;
+
     for (let i = 0; i < count; i++) {
-      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
-      const speed = Math.random() * 4.2 + 1.6;
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.12;
+      const baseSpeed = isRing ? 4.4 : Math.random() * 4.8 + 1.8;
+      const color =
+        i % 3 === 0
+          ? secondaryPalette[Math.floor(Math.random() * secondaryPalette.length)]
+          : palette[Math.floor(Math.random() * palette.length)];
+
       particles.push({
         x,
         y,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
+        prevX: x,
+        prevY: y,
+        vx: Math.cos(angle) * baseSpeed,
+        vy: Math.sin(angle) * baseSpeed,
         alpha: 1,
-        decay: Math.random() * 0.015 + 0.012,
+        decay: Math.random() * 0.013 + 0.01,
         color,
-        size: Math.random() * 2.2 + 1.4,
+        size: Math.random() * 2.3 + 1.5,
+        twinkle: Math.random() < 0.45,
+      });
+    }
+
+    if (grand) {
+      for (let i = 0; i < 22; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 2.2 + 0.5;
+        particles.push({
+          x,
+          y,
+          prevX: x,
+          prevY: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.016,
+          color: "#ffffff",
+          size: 1.6,
+          twinkle: true,
+        });
+      }
+    }
+  }
+
+  function launchRocket(targetX, targetY, grand = false) {
+    const startX = targetX + (Math.random() - 0.5) * 80;
+    const startY = height + 10;
+    const dx = targetX - startX;
+    const dy = targetY - startY;
+    const frames = Math.floor(Math.random() * 14 + 24);
+
+    rockets.push({
+      x: startX,
+      y: startY,
+      prevX: startX,
+      prevY: startY,
+      vx: dx / frames,
+      vy: dy / frames,
+      framesLeft: frames,
+      grand,
+      color: "#fde68a",
+    });
+  }
+
+  function launchBurstCluster(count = 3, withRockets = false, grand = false) {
+    for (let i = 0; i < count; i++) {
+      const x = width * (0.12 + Math.random() * 0.76);
+      const y = height * (0.12 + Math.random() * 0.44);
+      if (withRockets) {
+        launchRocket(x, y, grand);
+      } else {
+        createFirework(x, y, grand);
+      }
+    }
+  }
+
+  function spawnConfetti(count = 110) {
+    for (let i = 0; i < count; i++) {
+      confettiPieces.push({
+        x: Math.random() * width,
+        y: Math.random() * -height * 0.6,
+        w: Math.random() * 7 + 5,
+        h: Math.random() * 4 + 3,
+        vx: (Math.random() - 0.5) * 1.8,
+        vy: Math.random() * 2.2 + 1.5,
+        rotation: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.16,
+        color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+        alpha: Math.random() * 0.4 + 0.6,
       });
     }
   }
 
-  function launchBurstCluster(count = 2) {
-    for (let i = 0; i < count; i++) {
-      const x = width * (0.18 + Math.random() * 0.64);
-      const y = height * (0.15 + Math.random() * 0.42);
-      createFirework(x, y);
-    }
+  function triggerGrandCelebration() {
+    launchBurstCluster(5, false, true);
+    launchBurstCluster(4, true, true);
+    spawnConfetti(130);
   }
 
   function renderFrame() {
@@ -223,18 +296,44 @@
       }
 
       if (hasCelebrated) {
-        autoFireworkTimer += 1;
-        if (autoFireworkTimer % 48 === 0) {
-          launchBurstCluster(1);
+        celebrationFrame += 1;
+        if (celebrationFrame % 24 === 0) {
+          launchBurstCluster(2, true, true);
+        }
+        if (confettiPieces.length < 95 && celebrationFrame % 12 === 0) {
+          spawnConfetti(14);
+        }
+      }
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.prevX = r.x;
+        r.prevY = r.y;
+        r.x += r.vx;
+        r.y += r.vy;
+        r.framesLeft -= 1;
+
+        ctx.strokeStyle = r.color;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(r.prevX, r.prevY);
+        ctx.lineTo(r.x, r.y);
+        ctx.stroke();
+
+        if (r.framesLeft <= 0) {
+          createFirework(r.x, r.y, r.grand);
+          rockets.splice(i, 1);
         }
       }
 
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
+        p.prevX = p.x;
+        p.prevY = p.y;
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.05;
-        p.vx *= 0.985;
+        p.vy += 0.055;
+        p.vx *= 0.984;
         p.alpha -= p.decay;
 
         if (p.alpha <= 0) {
@@ -242,12 +341,42 @@
           continue;
         }
 
-        ctx.globalAlpha = p.alpha;
-        ctx.fillStyle = p.color;
+        const flicker = p.twinkle ? 0.55 + Math.random() * 0.45 : 1;
+        ctx.globalAlpha = p.alpha * flicker;
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = p.size;
+        ctx.lineCap = "round";
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo(p.prevX, p.prevY);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
       }
+
+      for (let i = confettiPieces.length - 1; i >= 0; i--) {
+        const c = confettiPieces[i];
+        c.x += c.vx + Math.sin(c.y * 0.025) * 0.6;
+        c.y += c.vy;
+        c.rotation += c.rotSpeed;
+
+        if (c.y > height + 20) {
+          if (hasCelebrated) {
+            c.y = -15;
+            c.x = Math.random() * width;
+          } else {
+            confettiPieces.splice(i, 1);
+            continue;
+          }
+        }
+
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rotation);
+        ctx.globalAlpha = c.alpha;
+        ctx.fillStyle = c.color;
+        ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        ctx.restore();
+      }
+
       ctx.globalAlpha = 1;
     }
 
@@ -255,7 +384,7 @@
   }
 
   fireworksBtn.addEventListener("click", () => {
-    launchBurstCluster(3);
+    launchBurstCluster(4, true, true);
   });
 
   previewBtn.addEventListener("click", () => {
@@ -266,7 +395,7 @@
 
   document.addEventListener("click", (event) => {
     if (event.target.closest("button")) return;
-    createFirework(event.clientX, event.clientY);
+    createFirework(event.clientX, event.clientY, hasCelebrated);
   });
 
   window.addEventListener("resize", resizeCanvas);
