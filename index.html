@@ -210,9 +210,11 @@
       <button
         type="button"
         id="open-envelope-btn"
-        class="closed-envelope-btn"
-        aria-label="Ketuk untuk membuka amplop"
+        class="closed-envelope-btn is-locked"
+        aria-label="Amplop terkunci hingga Tahun Baru 2027"
+        aria-disabled="true"
       >
+        <span id="envelope-lock-badge" class="envelope-lock-badge">🔒 Terkunci hingga 2027</span>
         <svg class="closed-envelope-svg" viewBox="0 0 360 250" role="img" aria-label="Amplop dengan pita dan bunga mawar">
           <g transform="translate(180,125) rotate(-4) translate(-180,-125)">
             <!-- Body Amplop -->
@@ -255,7 +257,8 @@
         </svg>
       </button>
 
-      <p class="tap-prompt">Tap to open! ✨</p>
+      <p id="tap-prompt" class="tap-prompt">🔒 Terkunci hingga 1 Jan 2027, 00:00 waktu lokal</p>
+      <p id="lock-feedback" class="lock-feedback hidden" role="status" aria-live="polite"></p>
     </section>
 
     <!-- TAMPILAN 2: Amplop Terbuka ("Pick a gift" — Hanya Bunga & Surat, Tanpa Boneka) -->

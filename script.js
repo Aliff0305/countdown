@@ -22,6 +22,9 @@
   };
 
   const openEnvelopeBtn = document.getElementById("open-envelope-btn");
+  const envelopeLockBadge = document.getElementById("envelope-lock-badge");
+  const tapPrompt = document.getElementById("tap-prompt");
+  const lockFeedback = document.getElementById("lock-feedback");
   const closeEnvelopeBtn = document.getElementById("close-envelope-btn");
   const pickFlowersBtn = document.getElementById("pick-flowers-btn");
   const pickLetterBtn = document.getElementById("pick-letter-btn");
@@ -31,6 +34,9 @@
   const previewBtn = document.getElementById("preview-btn");
 
   let isPreviewCelebration = false;
+  let isEnvelopeUnlocked = false;
+  let currentView = "closed";
+  let lockFeedbackTimer = null;
   let hasCelebrated = false;
   let lastSecondValue = null;
 
@@ -38,6 +44,7 @@
    * Mengganti tampilan aktif (amplop tertutup, amplop terbuka, bunga, atau surat).
    */
   function showView(viewKey) {
+    currentView = viewKey;
     Object.entries(views).forEach(([key, section]) => {
       section.classList.toggle("hidden", key !== viewKey);
       section.classList.toggle("active", key === viewKey);
@@ -110,11 +117,24 @@
 
     const diffMs = target2027.getTime() - now.getTime();
     const isNewYearReached = diffMs <= 0 || isPreviewCelebration;
+    isEnvelopeUnlocked = isNewYearReached;
+
+    openEnvelopeBtn.classList.toggle("is-locked", !isEnvelopeUnlocked);
+    openEnvelopeBtn.setAttribute("aria-disabled", String(!isEnvelopeUnlocked));
+    openEnvelopeBtn.setAttribute(
+      "aria-label",
+      isEnvelopeUnlocked
+        ? "Ketuk untuk membuka amplop hadiah 2027"
+        : "Amplop terkunci hingga Tahun Baru 2027"
+    );
+    envelopeLockBadge.classList.toggle("hidden", isEnvelopeUnlocked);
 
     if (isNewYearReached) {
       document.body.classList.add("celebrating");
       countdownGrid.classList.add("hidden");
       celebrationStrip.classList.remove("hidden");
+      lockFeedback.classList.add("hidden");
+      tapPrompt.textContent = "Tap to open! ✨";
       mainHeading.textContent = "happy new year 2027!";
       mainSub.textContent = isPreviewCelebration
         ? "Pratinjau perayaan 2027 aktif — ketuk amplop untuk membuka bunga & suratmu!"
@@ -127,13 +147,19 @@
       return;
     }
 
+    if (currentView !== "closed") {
+      showView("closed");
+    }
+
     hasCelebrated = false;
     document.body.classList.remove("celebrating");
     confettiPieces.length = 0;
     countdownGrid.classList.remove("hidden");
     celebrationStrip.classList.add("hidden");
+    tapPrompt.textContent = "🔒 Terkunci hingga 1 Jan 2027, 00:00 waktu lokal";
     mainHeading.textContent = "happy new year, love!";
-    mainSub.textContent = "Ada hadiah tahun baru spesial menunggumu di dalam amplop ini.";
+    mainSub.textContent =
+      "Amplop hadiah spesial ini baru bisa dibuka saat sudah memasuki Tahun Baru 2027.";
 
     const totalSeconds = Math.floor(diffMs / 1000);
     const days = Math.floor(totalSeconds / 86400);
@@ -174,6 +200,20 @@
 
   // Navigasi Amplop & Hadiah
   openEnvelopeBtn.addEventListener("click", () => {
+    if (!isEnvelopeUnlocked) {
+      openEnvelopeBtn.classList.remove("shake");
+      void openEnvelopeBtn.offsetWidth;
+      openEnvelopeBtn.classList.add("shake");
+
+      lockFeedback.textContent = "⏳ Sabar ya! Amplop baru bisa dibuka saat masuk 2027 ✨";
+      lockFeedback.classList.remove("hidden");
+      clearTimeout(lockFeedbackTimer);
+      lockFeedbackTimer = setTimeout(() => {
+        lockFeedback.classList.add("hidden");
+      }, 2800);
+      return;
+    }
+
     showView("open");
     launchBurstCluster(2, false, false);
   });
