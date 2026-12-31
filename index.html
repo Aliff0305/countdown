@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Countdown Tahun Baru 2026 → 2027</title>
+  <meta
+    name="description"
+    content="Hitung mundur Tahun Baru 2026 ke 2027 yang otomatis menyesuaikan zona waktu dan lokasi perangkat Anda."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow-left" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-right" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="year-pill" aria-label="Transisi tahun 2026 ke 2027">
+        <span class="year-old">2026</span>
+        <span class="year-arrow" aria-hidden="true">→</span>
+        <span class="year-new">2027</span>
+      </div>
+
+      <h1 id="main-title" class="title">
+        Menuju Tahun Baru <span class="gold-text">2027</span>
+      </h1>
+      <p id="main-subtitle" class="subtitle">
+        Waktu hitung mundur otomatis menyesuaikan lokasi &amp; zona waktu perangkat Anda.
+      </p>
+    </header>
+
+    <section id="countdown-section" class="countdown-grid" aria-label="Hitung mundur menuju 2027">
+      <article class="time-card">
+        <div class="time-value" id="days">00</div>
+        <div class="time-label">Hari</div>
+      </article>
+      <article class="time-card">
+        <div class="time-value" id="hours">00</div>
+        <div class="time-label">Jam</div>
+      </article>
+      <article class="time-card">
+        <div class="time-value" id="minutes">00</div>
+        <div class="time-label">Menit</div>
+      </article>
+      <article class="time-card">
+        <div class="time-value" id="seconds">00</div>
+        <div class="time-label">Detik</div>
+      </article>
+    </section>
+
+    <section id="celebration-banner" class="celebration-banner hidden" aria-live="polite">
+      <div class="celebration-badge">🎉 1 Januari 2027</div>
+      <h2 class="celebration-heading">Selamat Tahun Baru 2027!</h2>
+      <p class="celebration-text">
+        Semoga tahun yang baru membawa kesehatan, kebahagiaan, dan pencapaian luar biasa.
+      </p>
+    </section>
+
+    <section class="progress-panel" aria-label="Progres tahun 2026">
+      <div class="progress-header">
+        <span>Perjalanan Tahun 2026</span>
+        <span id="progress-percent" class="mono">0.0000%</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-footer">
+        <span>1 Jan 2026</span>
+        <span id="target-local-label">Target: 1 Jan 2027, 00:00:00</span>
+      </div>
+    </section>
+
+    <section class="location-panel" aria-label="Informasi zona waktu perangkat">
+      <div class="location-item">
+        <span class="location-icon" aria-hidden="true">📍</span>
+        <div>
+          <div class="location-kicker">Zona Waktu Perangkat</div>
+          <div class="location-value" id="timezone-display">Mendeteksi lokasi...</div>
+        </div>
+      </div>
+      <div class="location-divider" aria-hidden="true"></div>
+      <div class="location-item">
+        <span class="location-icon" aria-hidden="true">🕒</span>
+        <div>
+          <div class="location-kicker">Waktu Lokal Saat Ini</div>
+          <div class="location-value mono" id="local-clock">--:--:--</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="actions">
+      <button type="button" id="fireworks-btn" class="btn-secondary">
+        ✨ Luncurkan Kembang Api
+      </button>
+      <button type="button" id="preview-btn" class="btn-ghost">
+        🎆 Pratinjau 2027
+      </button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
